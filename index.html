@@ -1,0 +1,179 @@
+<head>
+	<!-- This website was created using The Template (PT-DLC5) by Pedestrian Tactics -->
+	<title>Photoclub</title>
+	<meta title=”description” content="Photoclub is a website">
+	<!-- TODO -->
+	<link rel="icon" type="image/png" href="/favicon.png">
+
+	<link rel="stylesheet" href="reset.css">
+</head>
+
+<script>
+	let isOverflowing = false; // Replaced Svelte state declaration with vanilla JS variable
+	let headerAreaHeight = 0;
+	let overrideVerticalCentering = false;
+
+	function overflowChecker() {
+		const overflowCheck = document.getElementById('content');
+		const container = document.getElementById('container');
+
+		if (!overflowCheck) return;
+		if (!container) return;
+
+		const viewportHeight = window.innerHeight;
+		if (overrideVerticalCentering) {
+			isOverflowing = true;
+		} else {
+			isOverflowing = overflowCheck.scrollHeight > viewportHeight - headerAreaHeight * 2;
+			if (isOverflowing) {
+				console.log("overflowing");
+			}
+		}
+
+		if (container) {
+			container.classList.toggle('isOverflowing', isOverflowing);
+		}
+	}
+
+	// Wait for the DOM to be fully loaded
+	document.addEventListener('DOMContentLoaded', () => {
+		overflowChecker();
+		window.addEventListener("resize", overflowChecker);
+	});
+
+</script>
+
+<div id="container" class="isOverflowing">
+	<div id="content">
+
+
+		<div id="main">
+			<!-- <img src="screenshot.jpg" alt="screenshot"> -->
+			<video src="DSC_1538.mov" autoplay loop></video>
+			<div>
+				<p>Dan Taylor and Jesse Peterson are working on an online space for photography.
+					<br />
+					A social network that looks like a personal portfolio site.
+				</p>
+
+				<p>
+					It's planned to be free in exchange for the name of the camera / film you used.
+					<br />
+					This will allow us to cross-promote with sponsors down the road in order to cover server costs.
+				</p>
+			<p>
+				Want to become an early tester? Sign up for our tester mail list <a href="http://eepurl.com/fnrCaAD3Cy">here</a>.
+			</p>
+						</div>
+		</div>
+
+
+	</div>
+</div>
+
+<style>
+	:root {
+		font-size: 10pt;
+		--top-margin: 1em;
+		--outer-margin: 1em;
+		--max-width: 640px;
+		--text-color: black;
+		background-color: white;
+		font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+		color: var(--text-color);
+		text-align: center;
+	}
+
+	p {
+		margin: .8em 0;
+		line-height: 1.2em;
+		/* max-width: 32em; */
+	}
+
+	a,
+	a:visited,
+	a:active,
+	a:focus,
+	a:hover {
+		text-decoration: underline;
+		text-underline-offset: .2em;
+		color: var(--text-color);
+	}
+
+	#main {
+		display: flex;
+		flex-direction: column;
+		gap: 2em;
+		align-items: center;
+	}
+
+	#container {
+		width: calc(100% - var(--outer-margin) * 2);
+		height: calc(100vh - var(--outer-margin) * 2);
+		margin: var(--outer-margin);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	#content {
+		width: 100%;
+		display: flex;
+		justify-content: center;
+		max-width: var(--max-width);
+	}
+
+	#container.isOverflowing {
+		align-items: flex-start;
+		margin-top: var(--top-margin);
+		height: auto;
+	}
+
+	/* photo viewer */
+
+	.image-wrapper {
+		margin-top: 3em;
+		margin-bottom: 3em;
+		/* background-color: #bbb; */
+		text-align: center;
+	}
+
+	.image-footer {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--em);
+		height: 16pt;
+		align-items: end;
+	}
+
+	.image-footer p {
+		margin-bottom: 0;
+	}
+
+	.image-footer div {
+		display: flex;
+		gap: 1em;
+	}
+
+	img {
+		border: 1px solid black;
+	}
+
+	img,
+	video {
+		height: auto;
+		width: auto;
+		max-width: 100%;
+		max-height: var(--image-max-height);
+		object-fit: contain;
+		/* background-color: red; */
+	}
+
+	/* caption elements and containers for caption elements */
+	.caption,
+	.captions * {
+		font-size: 8pt;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+</style>
